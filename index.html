@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Premium GST Calculator — dark glass UI, animated, responsive, no libraries." />
+  <title>GST Calculator — Premium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene">
+    <header class="hero">
+      <div class="hero-inner">
+        <h1 class="title">GST Calculator</h1>
+        <p class="subtitle">Elegant, fast, and accurate GST calculations — designed for professionals.</p>
+        <div class="hero-cta">
+          <a href="#calculator" class="btn primary">Try the Calculator</a>
+        </div>
+      </div>
+      <div class="hero-decor">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="particles" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="main" id="calculator">
+      <section class="calc-wrap">
+        <div class="calc-grid">
+          <div class="card calc-card" id="calcCard" tabindex="0" aria-labelledby="calcTitle">
+            <h2 id="calcTitle">GST Calculator</h2>
+            <form id="gstForm" class="form" novalidate>
+              <label class="field">
+                <span class="label-text">Amount</span>
+                <div class="input-row">
+                  <span class="input-icon">₹</span>
+                  <input inputmode="decimal" aria-label="Amount" id="amount" type="text" placeholder="0.00" required />
+                </div>
+                <span class="error" id="amountError" aria-live="polite"></span>
+              </label>
+
+              <label class="field">
+                <span class="label-text">GST Rate</span>
+                <div class="input-row">
+                  <input aria-label="GST percentage" id="gst" type="range" min="0" max="28" step="0.1" value="18" />
+                  <input inputmode="decimal" aria-label="GST percentage number" id="gstNumber" type="number" min="0" max="100" step="0.1" value="18" />
+                </div>
+                <span class="meta">0% — 28% (try sliding)</span>
+              </label>
+
+              <div class="actions">
+                <button type="button" id="calculate" class="btn accent">Calculate</button>
+                <button type="button" id="reset" class="btn ghost">Reset</button>
+              </div>
+            </form>
+
+            <div class="results" id="results" aria-live="polite">
+              <div class="result-item">
+                <div class="label">GST Amount</div>
+                <div class="value" id="gstAmount">₹0.00</div>
+              </div>
+              <div class="result-item">
+                <div class="label">Total Amount</div>
+                <div class="value" id="totalAmount">₹0.00</div>
+              </div>
+
+              <div class="breakdown" id="breakdown">
+                <div class="break-item">
+                  <div class="small">CGST</div>
+                  <div class="small val" id="cgst">₹0.00</div>
+                </div>
+                <div class="break-item">
+                  <div class="small">SGST</div>
+                  <div class="small val" id="sgst">₹0.00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="success" id="success" aria-hidden="true">
+              <div class="tick">✓</div>
+              <div class="msg">Calculation Successful</div>
+            </div>
+          </div>
+
+          <aside class="card stats" aria-label="Statistics">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-title">Calculations</div>
+                <div class="stat-value" data-target="12452">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-title">Avg. GST Rate</div>
+                <div class="stat-value" data-target="12.8">0%</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-title">Trusted</div>
+                <div class="stat-value" data-target="98">0%</div>
+              </div>
+            </div>
+
+            <div class="card-mini">
+              <div class="mini-icon">★</div>
+              <div>
+                <div class="mini-title">Premium UI</div>
+                <div class="mini-sub">Dark glassmorphism & micro-interactions</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="break-section">
+          <h3>GST Breakdown</h3>
+          <p class="muted">CGST and SGST are split equally for typical intra-state transactions.</p>
+          <div class="icons-row">
+            <div class="icon-box">%</div>
+            <div class="icon-box">₹</div>
+            <div class="icon-box">⚖</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="credits">Made with care by <strong>Adarsh Rane</strong> — <a href="mailto:adarshrane296@gmail.com">adarshrane296@gmail.com</a></div>
+        <div class="footer-cta">
+          <a class="btn dh" href="https://digitalheroesco.com" target="_blank" rel="noopener">Built for Digital Heroes</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
